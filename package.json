@@ -1,7 +1,7 @@
 {
-  "name": "hyperframes",
+  "name": "github-week-rank",
   "version": "1.0.0",
-  "description": "GitHub Trending 周榜抖音视频 - Remotion + Fish Audio",
+  "description": "GitHub Trending 周榜抖音视频 - Remotion + Edge TTS",
   "scripts": {
     "start": "npx remotion studio",
     "build": "npx tsx scripts/build.ts",
