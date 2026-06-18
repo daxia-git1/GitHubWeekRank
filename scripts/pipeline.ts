@@ -140,6 +140,14 @@ async function main() {
   console.log("🎬 GitHub Trending 视频生成流水线\n");
   console.log(`当前日期: ${date}`);
 
+  // Step 0: Fetch trending data if not exists
+  const weekFile = path.join(ROOT, "src", "data", "weeks", `${date}.ts`);
+  if (!fs.existsSync(weekFile)) {
+    run("抓取 GitHub Trending 数据", `npx tsx scripts/fetch-trending.ts --date=${date}`);
+  } else {
+    console.log(`\n✅ 周数据已存在: src/data/weeks/${date}.ts（跳过抓取）`);
+  }
+
   switchWeek(date);
 
   fs.mkdirSync(archiveAudioDir, { recursive: true });

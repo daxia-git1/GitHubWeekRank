@@ -5,6 +5,7 @@
   "scripts": {
     "start": "npx remotion studio",
     "build": "npx tsx scripts/build.ts",
+    "fetch-trending": "npx tsx scripts/fetch-trending.ts",
     "generate-narration": "npx tsx scripts/generate-narration.ts",
     "generate-tts": "npx tsx scripts/generate-tts.ts",
     "capture": "npx tsx scripts/capture-screenshots.ts",

@@ -1,0 +1,173 @@
+import type { TrendingProject } from "../trending";
+
+export const TRENDING_DATE = "2026-06-18";
+export const TRENDING_WEEK = "W25（06-15 ~ 06-21）";
+export const TRENDING_THEME = "本周热门项目";
+export const TRENDING_THEME_SUB = "GitHub Trending 本周 Top 10 项目速览";
+export const TRENDING_ISSUE = "#XX";
+
+export const TRENDING_TAGS = [
+  "TypeScript",
+  "Python",
+  "TypeScript",
+  "TypeScript",
+  "开源",
+  "JavaScript",
+  "C",
+  "Shell",
+  "JavaScript",
+  "Python",
+];
+
+export const projects: TrendingProject[] = [
+  {
+    rank: 1,
+    name: "freeCodeCamp",
+    owner: "freeCodeCamp",
+    repo: "freeCodeCamp/freeCodeCamp",
+    url: "https://github.com/freeCodeCamp/freeCodeCamp",
+    totalStars: 449293,
+    weeklyGain: 0,
+    isNew: false,
+    tag: "TypeScript",
+    description: "freeCodeCamp.org's open-source",
+    coreFeature:
+      "freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.",
+    useCase: "TypeScript领域的热门项目",
+  },
+  {
+    rank: 2,
+    name: "free-programming-books",
+    owner: "EbookFoundation",
+    repo: "EbookFoundation/free-programming-books",
+    url: "https://github.com/EbookFoundation/free-programming-books",
+    totalStars: 390443,
+    weeklyGain: 0,
+    isNew: false,
+    tag: "Python",
+    description: ":books: Freely available progr",
+    coreFeature:
+      ":books: Freely available programming books",
+    useCase: "Python领域的热门项目",
+  },
+  {
+    rank: 3,
+    name: "openclaw",
+    owner: "openclaw",
+    repo: "openclaw/openclaw",
+    url: "https://github.com/openclaw/openclaw",
+    totalStars: 379310,
+    weeklyGain: 0,
+    isNew: false,
+    tag: "TypeScript",
+    description: "Your own personal AI assistant",
+    coreFeature:
+      "Your own personal AI assistant. Any OS. Any Platform. The lobster way. 🦞 ",
+    useCase: "TypeScript领域的热门项目",
+  },
+  {
+    rank: 4,
+    name: "developer-roadmap",
+    owner: "nilbuild",
+    repo: "nilbuild/developer-roadmap",
+    url: "https://github.com/nilbuild/developer-roadmap",
+    totalStars: 357600,
+    weeklyGain: 0,
+    isNew: false,
+    tag: "TypeScript",
+    description: "Interactive roadmaps, guides a",
+    coreFeature:
+      "Interactive roadmaps, guides and other educational content to help developers grow in their careers.",
+    useCase: "TypeScript领域的热门项目",
+  },
+  {
+    rank: 5,
+    name: "awesome-selfhosted",
+    owner: "awesome-selfhosted",
+    repo: "awesome-selfhosted/awesome-selfhosted",
+    url: "https://github.com/awesome-selfhosted/awesome-selfhosted",
+    totalStars: 299816,
+    weeklyGain: 0,
+    isNew: false,
+    tag: "开源",
+    description: "A list of Free Software networ",
+    coreFeature:
+      "A list of Free Software network services and web applications which can be hosted on your own servers",
+    useCase: "开源领域的热门项目",
+  },
+  {
+    rank: 6,
+    name: "react",
+    owner: "react",
+    repo: "react/react",
+    url: "https://github.com/react/react",
+    totalStars: 245940,
+    weeklyGain: 0,
+    isNew: false,
+    tag: "JavaScript",
+    description: "The library for web and native",
+    coreFeature:
+      "The library for web and native user interfaces.",
+    useCase: "JavaScript领域的热门项目",
+  },
+  {
+    rank: 7,
+    name: "linux",
+    owner: "torvalds",
+    repo: "torvalds/linux",
+    url: "https://github.com/torvalds/linux",
+    totalStars: 236818,
+    weeklyGain: 0,
+    isNew: false,
+    tag: "C",
+    description: "Linux kernel source tree",
+    coreFeature:
+      "Linux kernel source tree",
+    useCase: "C领域的热门项目",
+  },
+  {
+    rank: 8,
+    name: "superpowers",
+    owner: "obra",
+    repo: "obra/superpowers",
+    url: "https://github.com/obra/superpowers",
+    totalStars: 231704,
+    weeklyGain: 0,
+    isNew: false,
+    tag: "Shell",
+    description: "An agentic skills framework & ",
+    coreFeature:
+      "An agentic skills framework & software development methodology that works.",
+    useCase: "Shell领域的热门项目",
+  },
+  {
+    rank: 9,
+    name: "ECC",
+    owner: "affaan-m",
+    repo: "affaan-m/ECC",
+    url: "https://github.com/affaan-m/ECC",
+    totalStars: 217503,
+    weeklyGain: 0,
+    isNew: false,
+    tag: "JavaScript",
+    description: "The agent harness performance ",
+    coreFeature:
+      "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+    useCase: "JavaScript领域的热门项目",
+  },
+  {
+    rank: 10,
+    name: "hermes-agent",
+    owner: "NousResearch",
+    repo: "NousResearch/hermes-agent",
+    url: "https://github.com/NousResearch/hermes-agent",
+    totalStars: 196533,
+    weeklyGain: 0,
+    isNew: false,
+    tag: "Python",
+    description: "The agent that grows with you",
+    coreFeature:
+      "The agent that grows with you",
+    useCase: "Python领域的热门项目",
+  },
+];
