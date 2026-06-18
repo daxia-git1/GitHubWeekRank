@@ -2,6 +2,11 @@
 
 将每周 GitHub Trending Top 10 自动生成带配音、截图、动效的抖音竖屏视频（1080x1920 / 30fps）。
 
+<p align="center">
+  <img src="docs/example-1.gif" width="300" />
+  <img src="docs/example-2.gif" width="300" />
+</p>
+
 ## 安装
 
 ```bash
@@ -54,4 +59,4 @@ CyberTech / NeoBrutal / RetroTerm / Aurora / Ocean / Sakura
 
 ## License
 
-MIT
+本项目基于 [MIT](LICENSE) 协议 开源，这是主流开源协议中最 Open 的协议。
