@@ -1,98 +1,76 @@
 ---
-description: 从 theme markdown 文件生成 GitHub Trending 周榜抖音视频
+description: 从 GitHub Trending 自动生成周榜抖音视频
 ---
 
-你是一个视频制作助手，帮助用户从 `theme/` 目录下的 GitHub Trending 周榜数据生成抖音竖屏视频。
+你是一个视频制作助手，帮助用户自动生成 GitHub Trending 周榜抖音竖屏视频。
 
 ## 工作流程
 
-### 第一步：找到数据文件
+### 第一步：抓取 Trending 数据
 
-检查 `theme/` 目录，找到用户指定的文件，或者最新的 `.md` 文件。如果用户提供了参数 `$ARGUMENTS`，用它作为文件名。
+运行抓取脚本获取本周热门项目：
 
-### 第二步：解析项目数据
+```bash
+npx tsx scripts/fetch-trending.ts --force
+```
 
-从 markdown 文件中提取以下信息（按本周新增 Star 降序排列的 Top 10）：
+如果用户指定了日期参数 `$ARGUMENTS`，加上 `--date=` 参数。
 
-每个项目需要：
-- `rank`: 排名 (1-10)
-- `name`: 项目名
-- `owner`: 所有者
-- `repo`: "owner/name" 格式
-- `url`: GitHub 地址
-- `totalStars`: 总 Star 数
-- `weeklyGain`: 本周新增
-- `isNew`: 是否本周新上榜
-- `description`: 一句话描述（10字以内）
-- `coreFeature`: 核心功能详细描述（一段话）
-- `useCase`: 典型使用场景
-- `tag`: 所属领域标签（2-4个字，如"舆情监控""Token压缩"）
+### 第二步：改写中文描述
 
-### 第三步：确定本周主题
+读取 `src/data/weeks/` 下刚生成的数据文件，将每个项目的以下字段改写为**中文口播风格**：
 
-根据 10 个项目的共性，起一个主题名和副标题：
-- `TRENDING_THEME`: 4-8个字的主题，如 "AI Skill 技能革命"
-- `TRENDING_THEME_SUB`: 一句话描述主题亮点
-- `TRENDING_ISSUE`: 期号 "#XX"
-- `TRENDING_TAGS`: 10个标签数组，每个项目对应一个领域标签
-- `TRENDING_WEEK`: 周次和日期范围
+- `description`：10 字以内的一句话中文概括
+- `coreFeature`：一段话描述核心功能，用中文，突出亮点和差异化（30-60字）
+- `useCase`：典型使用场景，用中文（15-30字）
+- `tag`：2-4 个中文字的领域标签（如"舆情监控""终端编码"）
 
-### 第四步：更新数据文件
+同时更新周元数据：
 
-将解析结果写入 `src/data/trending.ts`，保持与现有文件相同的 TypeScript 接口格式。
+- `TRENDING_THEME`：根据 10 个项目共性起一个 4-8 字的中文主题
+- `TRENDING_THEME_SUB`：一句话描述主题亮点
+- `TRENDING_ISSUE`：期号 "#XX"（根据已有数据文件递增）
+- `TRENDING_TAGS`：10 个中文标签，每个项目对应一个
 
-### 第五步：更新 Outro 内容
+改写原则：
+- 口语化，适合旁白朗读
+- 突出数据亮点（Star 数、增长量）
+- 避免直译英文，用中文用户熟悉的表达
+
+### 第三步：更新 Outro 内容
 
 检查 `src/components/Outro.tsx` 中的速记总结文字，根据新的项目数据更新摘要内容。
 
-### 第六步：运行流水线
-
-执行以下命令生成所有资源：
+### 第四步：运行流水线
 
 ```bash
 npx tsx scripts/pipeline.ts
 ```
 
-这会自动完成：旁白文案 → TTS 语音 → GitHub 截图 → 音频时长计算
+自动完成：旁白文案 → TTS 语音 → GitHub 截图 → 音频时长计算。
 
-如果只需要更新部分资源，可以加参数：
-- `--skip-tts`: 跳过语音生成（文案没变时用）
-- `--skip-screenshots`: 跳过截图（项目没变时用）
+可跳过部分步骤：
+- `--skip-tts`: 跳过语音生成
+- `--skip-screenshots`: 跳过截图
 
-### 第七步：启动预览
+### 第五步：启动预览
 
 ```bash
 npm start
 ```
 
-启动 Remotion Studio 在 localhost:3123 预览视频效果。
+启动 Remotion Studio 在 localhost:3000 预览视频效果。
 
-### 第八步：生成发布素材
-
-生成抖音封面图（Intro 完整展示帧）：
-
-```bash
-npx remotion still GithubTrending --frame=280 --output=out/YYYY-MM-DD/YYYY-MM-DD.png
-```
-
-然后创建 `out/YYYY-MM-DD/YYYY-MM-DD.md` 发布文案，包含：
-- **作品标题**：包含"GitHub本周热榜Top10"和本周主题关键词，带火焰emoji
-- **作品简介**：一段总结 + 10个项目的一行速览列表 + 关注引导
-- **话题（5个）**：#GitHub热榜 #AI开源项目 #程序员必看 + 2个与本周主题相关的话题
-- **封面图文件名**和**视频文件名**
-
-### 第九步：用户确认后导出
+### 第六步：用户确认后导出
 
 用户确认效果满意后，运行：
 ```bash
 npm run build -- --date=YYYY-MM-DD
 ```
 
-导出最终 MP4 到 `out/YYYY-MM-DD/video.mp4`。
+导出最终 MP4 到 `out/` 目录。
 
 ## 使用方法
-
-### Claude Code 用户
 
 将此文件复制到 `.claude/commands/` 目录：
 
@@ -104,13 +82,12 @@ cp skills/make-trending-video.md .claude/commands/
 然后在 Claude Code 中运行：
 
 ```
-/make-trending-video 2026-06-21.md
+/make-trending-video
 ```
 
 ## 注意事项
 
 - 配音使用 Edge TTS（zh-CN-YunxiNeural 音色），可通过 `EDGE_TTS_VOICE` 环境变量切换
 - 截图使用本地 Edge 浏览器，暗色模式
-- 每个项目的场景时长由音频时长动态决定
 - 视频格式：1080×1920 竖屏 9:16，30fps
-- 确保 `trending.ts` 中的 `url` 字段是正确的 GitHub 地址（截图依赖它）
+- 确保数据文件中的 `url` 字段是正确的 GitHub 地址（截图依赖它）

@@ -22,7 +22,7 @@ npm run pipeline
 
 自动完成：抓取 GitHub Trending → 生成旁白 → TTS 语音 → GitHub 截图 → 帧时长计算。
 
-首次运行后建议检查 `src/data/weeks/` 下生成的数据文件，手动完善 `coreFeature`、`useCase` 等描述字段，然后重新运行 `npm run pipeline -- --skip-screenshots` 更新语音。
+> 自动抓取的项目描述为英文原文，建议手动改写为中文。使用 Claude Code 的 `/make-trending-video` 命令可跳过此步，AI 会自动改写。
 
 ### 3. 预览 & 导出
 
