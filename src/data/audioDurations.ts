@@ -1,15 +1,15 @@
 // Auto-generated: audio duration in frames (30fps) + 1s buffer
 export const audioDurations: Record<string, number> = {
-  "intro": 463,
-  "outro": 499,
-  "project-1": 827,
-  "project-10": 710,
-  "project-2": 804,
-  "project-3": 741,
-  "project-4": 757,
-  "project-5": 738,
-  "project-6": 822,
-  "project-7": 868,
-  "project-8": 689,
-  "project-9": 732
+  "intro": 497,
+  "outro": 495,
+  "project-1": 746,
+  "project-10": 767,
+  "project-2": 704,
+  "project-3": 732,
+  "project-4": 728,
+  "project-5": 687,
+  "project-6": 714,
+  "project-7": 721,
+  "project-8": 754,
+  "project-9": 719
 };

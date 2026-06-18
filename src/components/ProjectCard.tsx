@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   AbsoluteFill,
   useCurrentFrame,
@@ -6,7 +6,6 @@ import {
   spring,
   interpolate,
   Easing,
-  Img,
   staticFile,
 } from "remotion";
 import { getEntranceDirection } from "../styles/theme";
@@ -158,6 +157,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
 
   const screenshotFolder = theme.id === "neobrutal" || theme.id === "sakura" ? "screenshots-light" : "screenshots";
 
+  const [screenshotOk, setScreenshotOk] = useState(true);
+
   const featureItems = [
     `⭐ ${formatK(project.totalStars)} Stars · 本周 +${formatK(project.weeklyGain)}`,
     `🏷️ ${project.tag}｜${project.description}`,
@@ -272,16 +273,53 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
               rank={project.rank}
               frame={Math.max(0, frame - act2Start)}
             >
-              <Img
-                src={staticFile(
-                  `${TRENDING_DATE}/${screenshotFolder}/rank-${project.rank}.png`
-                )}
-                style={{
-                  width: "100%",
-                  transform: `translateY(${scrollY}px)`,
-                  display: "block",
-                }}
-              />
+              {screenshotOk ? (
+                <img
+                  src={staticFile(
+                    `${TRENDING_DATE}/${screenshotFolder}/rank-${project.rank}.png`
+                  )}
+                  onError={() => setScreenshotOk(false)}
+                  style={{
+                    width: "100%",
+                    transform: `translateY(${scrollY}px)`,
+                    display: "block",
+                  }}
+                />
+              ) : (
+                <div
+                  style={{
+                    width: "100%",
+                    height: 1450,
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    background: theme.colors.background,
+                    gap: 16,
+                  }}
+                >
+                  <span style={{ fontSize: 48, opacity: 0.3 }}>📷</span>
+                  <span
+                    style={{
+                      fontFamily: "'Noto Sans SC', sans-serif",
+                      fontSize: 26,
+                      color: theme.colors.textSecondary,
+                    }}
+                  >
+                    截图未就绪
+                  </span>
+                  <span
+                    style={{
+                      fontFamily: "'Noto Sans SC', sans-serif",
+                      fontSize: 18,
+                      color: theme.colors.textSecondary,
+                      opacity: 0.6,
+                    }}
+                  >
+                    请配置代理后重新运行截图步骤
+                  </span>
+                </div>
+              )}
             </BrowserFrame>
           </div>
 

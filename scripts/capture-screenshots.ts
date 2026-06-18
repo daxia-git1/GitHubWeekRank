@@ -24,6 +24,8 @@ async function captureScreenshots() {
     { name: "prefers-color-scheme", value: colorScheme },
   ]);
 
+  let skipped = 0;
+
   for (const project of projects) {
     const archivePath = path.join(archiveDir, `rank-${project.rank}.png`);
 
@@ -42,7 +44,6 @@ async function captureScreenshots() {
 
       await new Promise((r) => setTimeout(r, 2000));
 
-      // Limit page height to avoid capturing excessive blank areas
       const bodyHeight = await page.evaluate(() => {
         return Math.min(document.body.scrollHeight, 5000);
       });
@@ -58,13 +59,19 @@ async function captureScreenshots() {
       console.log(
         `  [完成] rank-${project.rank}.png (${(stats.size / 1024 / 1024).toFixed(1)} MB)`
       );
-    } catch (err) {
-      console.error(`  [错误] ${project.repo}: ${err}`);
+    } catch {
+      skipped++;
+      console.log(`  [未截取] #${project.rank} ${project.repo} — 无法访问，已跳过`);
     }
   }
 
   await browser.close();
-  console.log(`\n全部截图完成！保存在 ${archiveDir} 目录`);
+
+  if (skipped > 0) {
+    console.log(`\n⚠ ${skipped} 个项目截图未完成，可能需要代理才能访问 GitHub`);
+    console.log(`  配置代理后重新运行即可补截（已有截图不会重复截取）`);
+  }
+  console.log(`\n截图完成！保存在 ${archiveDir} 目录`);
 }
 
 captureScreenshots();

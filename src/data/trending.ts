@@ -21,5 +21,6 @@ export {
   TRENDING_THEME_SUB,
   TRENDING_ISSUE,
   TRENDING_TAGS,
+  TRENDING_STATS_LABEL,
   projects,
-} from "./weeks/2026-06-07";
+} from "./weeks/2026-06-18";

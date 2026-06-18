@@ -9,7 +9,7 @@ import {
 import { fontSize, spacing } from "../styles/theme";
 import { useTheme } from "../styles/ThemeContext";
 import { Background } from "./Background";
-import { projects, TRENDING_TAGS } from "../data/trending";
+import { projects, TRENDING_TAGS, TRENDING_STATS_LABEL } from "../data/trending";
 
 const MEDALS = ["\u{1F947}", "\u{1F948}", "\u{1F949}"];
 
@@ -236,7 +236,7 @@ export const Outro: React.FC = () => {
               value: `${Math.round(totalWeeklyGain / 1000)}K+`,
               label: "总周增长",
             },
-            { value: `${TRENDING_TAGS.length}种`, label: "AI场景" },
+            { value: `${TRENDING_TAGS.length}种`, label: TRENDING_STATS_LABEL },
           ].map((stat) => (
             <div key={stat.label} style={{ textAlign: "center" }}>
               <div

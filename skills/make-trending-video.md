@@ -6,17 +6,17 @@ description: 从 GitHub Trending 自动生成周榜抖音视频
 
 ## 工作流程
 
-### 第一步：抓取 Trending 数据
+### 第一步：确定日期
 
-运行抓取脚本获取本周热门项目：
+如果用户提供了 `$ARGUMENTS`，将其作为日期。否则使用当天日期（格式 YYYY-MM-DD）。后续所有步骤统一使用这个日期。
+
+### 第二步：抓取 Trending 数据
 
 ```bash
-npx tsx scripts/fetch-trending.ts --force
+npx tsx scripts/fetch-trending.ts --date=YYYY-MM-DD --force
 ```
 
-如果用户指定了日期参数 `$ARGUMENTS`，加上 `--date=` 参数。
-
-### 第二步：改写中文描述
+### 第三步：改写中文描述
 
 读取 `src/data/weeks/` 下刚生成的数据文件，将每个项目的以下字段改写为**中文口播风格**：
 
@@ -37,14 +37,14 @@ npx tsx scripts/fetch-trending.ts --force
 - 突出数据亮点（Star 数、增长量）
 - 避免直译英文，用中文用户熟悉的表达
 
-### 第三步：更新 Outro 内容
+### 第四步：更新 Outro 内容
 
 检查 `src/components/Outro.tsx` 中的速记总结文字，根据新的项目数据更新摘要内容。
 
-### 第四步：运行流水线
+### 第五步：运行流水线
 
 ```bash
-npx tsx scripts/pipeline.ts
+npx tsx scripts/pipeline.ts --date=YYYY-MM-DD
 ```
 
 自动完成：旁白文案 → TTS 语音 → GitHub 截图 → 音频时长计算。
@@ -53,7 +53,7 @@ npx tsx scripts/pipeline.ts
 - `--skip-tts`: 跳过语音生成
 - `--skip-screenshots`: 跳过截图
 
-### 第五步：启动预览
+### 第六步：启动预览
 
 ```bash
 npm start
@@ -61,7 +61,7 @@ npm start
 
 启动 Remotion Studio 在 localhost:3000 预览视频效果。
 
-### 第六步：用户确认后导出
+### 第七步：用户确认后导出
 
 用户确认效果满意后，运行：
 ```bash

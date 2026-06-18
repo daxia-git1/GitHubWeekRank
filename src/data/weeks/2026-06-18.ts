@@ -2,21 +2,22 @@ import type { TrendingProject } from "../trending";
 
 export const TRENDING_DATE = "2026-06-18";
 export const TRENDING_WEEK = "W25（06-15 ~ 06-21）";
-export const TRENDING_THEME = "本周热门项目";
-export const TRENDING_THEME_SUB = "GitHub Trending 本周 Top 10 项目速览";
-export const TRENDING_ISSUE = "#XX";
+export const TRENDING_THEME = "经典巨头遇上AI Agent";
+export const TRENDING_THEME_SUB = "开源基石与AI新势力同台，Agent生态加速成型";
+export const TRENDING_ISSUE = "#25";
+export const TRENDING_STATS_LABEL = "技术领域";
 
 export const TRENDING_TAGS = [
-  "TypeScript",
-  "Python",
-  "TypeScript",
-  "TypeScript",
-  "开源",
-  "JavaScript",
-  "C",
-  "Shell",
-  "JavaScript",
-  "Python",
+  "编程教育",
+  "开源书籍",
+  "AI助手",
+  "学习路线",
+  "自托管",
+  "前端框架",
+  "操作系统",
+  "Agent框架",
+  "Agent优化",
+  "自进化Agent",
 ];
 
 export const projects: TrendingProject[] = [
@@ -26,14 +27,14 @@ export const projects: TrendingProject[] = [
     owner: "freeCodeCamp",
     repo: "freeCodeCamp/freeCodeCamp",
     url: "https://github.com/freeCodeCamp/freeCodeCamp",
-    totalStars: 449293,
+    totalStars: 449297,
     weeklyGain: 0,
     isNew: false,
-    tag: "TypeScript",
-    description: "freeCodeCamp.org's open-source",
+    tag: "编程教育",
+    description: "全球最大免费编程学习平台",
     coreFeature:
-      "freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free.",
-    useCase: "TypeScript领域的热门项目",
+      "全球最大的开源编程学习平台，涵盖数学、编程和计算机科学课程，完全免费，已帮助数百万人转行成为开发者",
+    useCase: "零基础自学编程，获取免费认证证书",
   },
   {
     rank: 2,
@@ -44,11 +45,11 @@ export const projects: TrendingProject[] = [
     totalStars: 390443,
     weeklyGain: 0,
     isNew: false,
-    tag: "Python",
-    description: ":books: Freely available progr",
+    tag: "开源书籍",
+    description: "免费编程书籍大合集",
     coreFeature:
-      ":books: Freely available programming books",
-    useCase: "Python领域的热门项目",
+      "收录全球免费编程书籍、课程和播客资源，覆盖上百种编程语言和技术栈，多语言版本持续更新",
+    useCase: "查找免费技术书籍，系统学习新语言新框架",
   },
   {
     rank: 3,
@@ -59,11 +60,11 @@ export const projects: TrendingProject[] = [
     totalStars: 379310,
     weeklyGain: 0,
     isNew: false,
-    tag: "TypeScript",
-    description: "Your own personal AI assistant",
+    tag: "AI助手",
+    description: "跨平台个人AI助手",
     coreFeature:
-      "Your own personal AI assistant. Any OS. Any Platform. The lobster way. 🦞 ",
-    useCase: "TypeScript领域的热门项目",
+      "跨平台开源个人AI助手，支持所有操作系统，本地运行保护隐私，以独特的龙虾哲学打造个性化交互体验",
+    useCase: "搭建私有AI助手，替代商业AI产品",
   },
   {
     rank: 4,
@@ -71,14 +72,14 @@ export const projects: TrendingProject[] = [
     owner: "nilbuild",
     repo: "nilbuild/developer-roadmap",
     url: "https://github.com/nilbuild/developer-roadmap",
-    totalStars: 357600,
+    totalStars: 357599,
     weeklyGain: 0,
     isNew: false,
-    tag: "TypeScript",
-    description: "Interactive roadmaps, guides a",
+    tag: "学习路线",
+    description: "交互式开发者学习路线图",
     coreFeature:
-      "Interactive roadmaps, guides and other educational content to help developers grow in their careers.",
-    useCase: "TypeScript领域的热门项目",
+      "交互式开发者成长路线图，覆盖前端、后端、DevOps、AI等方向，配套指南和练习题，帮你规划学习路径",
+    useCase: "制定学习计划，了解技术栈全景图",
   },
   {
     rank: 5,
@@ -86,14 +87,14 @@ export const projects: TrendingProject[] = [
     owner: "awesome-selfhosted",
     repo: "awesome-selfhosted/awesome-selfhosted",
     url: "https://github.com/awesome-selfhosted/awesome-selfhosted",
-    totalStars: 299816,
+    totalStars: 299818,
     weeklyGain: 0,
     isNew: false,
-    tag: "开源",
-    description: "A list of Free Software networ",
+    tag: "自托管",
+    description: "自托管开源软件合集",
     coreFeature:
-      "A list of Free Software network services and web applications which can be hosted on your own servers",
-    useCase: "开源领域的热门项目",
+      "精选可自托管的免费开源网络服务和Web应用合集，涵盖网盘、笔记、聊天、监控等上百个分类",
+    useCase: "搭建私有云服务，摆脱商业SaaS依赖",
   },
   {
     rank: 6,
@@ -104,11 +105,11 @@ export const projects: TrendingProject[] = [
     totalStars: 245940,
     weeklyGain: 0,
     isNew: false,
-    tag: "JavaScript",
-    description: "The library for web and native",
+    tag: "前端框架",
+    description: "Meta出品的前端UI框架",
     coreFeature:
-      "The library for web and native user interfaces.",
-    useCase: "JavaScript领域的热门项目",
+      "Meta出品的声明式UI框架，支持Web和原生应用开发，组件化架构引领前端开发范式，全球使用量最大的前端库",
+    useCase: "构建交互式Web应用和React Native移动端",
   },
   {
     rank: 7,
@@ -116,14 +117,14 @@ export const projects: TrendingProject[] = [
     owner: "torvalds",
     repo: "torvalds/linux",
     url: "https://github.com/torvalds/linux",
-    totalStars: 236818,
+    totalStars: 236819,
     weeklyGain: 0,
     isNew: false,
-    tag: "C",
-    description: "Linux kernel source tree",
+    tag: "操作系统",
+    description: "Linux内核源码",
     coreFeature:
-      "Linux kernel source tree",
-    useCase: "C领域的热门项目",
+      "Linus Torvalds维护的Linux内核源码，驱动全球90%的服务器和大部分Android设备，开源操作系统的绝对基石",
+    useCase: "内核开发学习，嵌入式系统和服务器部署",
   },
   {
     rank: 8,
@@ -131,14 +132,14 @@ export const projects: TrendingProject[] = [
     owner: "obra",
     repo: "obra/superpowers",
     url: "https://github.com/obra/superpowers",
-    totalStars: 231704,
+    totalStars: 231726,
     weeklyGain: 0,
     isNew: false,
-    tag: "Shell",
-    description: "An agentic skills framework & ",
+    tag: "Agent框架",
+    description: "Agent技能框架与开发方法论",
     coreFeature:
-      "An agentic skills framework & software development methodology that works.",
-    useCase: "Shell领域的热门项目",
+      "实战验证的Agent技能框架与软件开发方法论，为AI编码Agent提供结构化技能注入，提升代码质量和开发效率",
+    useCase: "给Claude Code等编码Agent装上最佳实践技能包",
   },
   {
     rank: 9,
@@ -146,14 +147,14 @@ export const projects: TrendingProject[] = [
     owner: "affaan-m",
     repo: "affaan-m/ECC",
     url: "https://github.com/affaan-m/ECC",
-    totalStars: 217503,
+    totalStars: 217509,
     weeklyGain: 0,
     isNew: false,
-    tag: "JavaScript",
-    description: "The agent harness performance ",
+    tag: "Agent优化",
+    description: "编码Agent性能优化系统",
     coreFeature:
-      "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
-    useCase: "JavaScript领域的热门项目",
+      "编码Agent性能优化系统，集成技能、本能、记忆和安全模块，支持Claude Code、Codex、Cursor等主流工具",
+    useCase: "提升AI编码Agent的输出质量和安全性",
   },
   {
     rank: 10,
@@ -161,13 +162,13 @@ export const projects: TrendingProject[] = [
     owner: "NousResearch",
     repo: "NousResearch/hermes-agent",
     url: "https://github.com/NousResearch/hermes-agent",
-    totalStars: 196533,
+    totalStars: 196546,
     weeklyGain: 0,
     isNew: false,
-    tag: "Python",
-    description: "The agent that grows with you",
+    tag: "自进化Agent",
+    description: "越用越聪明的自进化Agent",
     coreFeature:
-      "The agent that grows with you",
-    useCase: "Python领域的热门项目",
+      "Nous Research出品的自进化AI Agent，内置学习循环机制，能够自动创建新技能并持续自我改进，越用越懂你",
+    useCase: "个人全能AI助手，代码调试、文件管理、内容创作",
   },
 ];

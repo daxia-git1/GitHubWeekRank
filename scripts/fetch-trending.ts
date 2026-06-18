@@ -87,6 +87,7 @@ export const TRENDING_WEEK = "${weekInfo.week}";
 export const TRENDING_THEME = "本周热门项目";
 export const TRENDING_THEME_SUB = "GitHub Trending 本周 Top 10 项目速览";
 export const TRENDING_ISSUE = "#XX";
+export const TRENDING_STATS_LABEL = "技术领域";
 
 export const TRENDING_TAGS = [
   ${tags},
