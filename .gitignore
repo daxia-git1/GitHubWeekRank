@@ -1,0 +1,14 @@
+node_modules
+
+# Generated output
+out/
+
+# Generated assets (audio, screenshots)
+public/
+
+# Personal config
+.claude/
+
+# Personal docs
+theme/
+make-trending-video.md

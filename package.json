@@ -1,0 +1,27 @@
+{
+  "name": "hyperframes",
+  "version": "1.0.0",
+  "description": "GitHub Trending 周榜抖音视频 - Remotion + Fish Audio",
+  "scripts": {
+    "start": "npx remotion studio",
+    "build": "npx tsx scripts/build.ts",
+    "generate-narration": "npx tsx scripts/generate-narration.ts",
+    "generate-tts": "npx tsx scripts/generate-tts.ts",
+    "capture": "npx tsx scripts/capture-screenshots.ts",
+    "pipeline": "npx tsx scripts/pipeline.ts"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.261",
+    "msedge-tts": "^2.0.5",
+    "puppeteer-core": "^25.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.261"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "prettier": "^3.8.4",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,88 @@
+import { ThemeConfig } from "./types";
+
+export const retroTermTheme: ThemeConfig = {
+  id: "retroterm",
+  name: "Retro Terminal",
+  colors: {
+    bg: "#050505",
+    bgLight: "#0a0f0a",
+    bgCard: "#0d120d",
+    border: "#00ff4140",
+    borderWidth: 1,
+    text: "#00ff41",
+    textSecondary: "#00cc33",
+    blue: "#00ff41",
+    green: "#00ff41",
+    purple: "#ffb000",
+    orange: "#ffb000",
+    red: "#ff3333",
+    yellow: "#ffb000",
+    star: "#ffb000",
+  },
+  rankColors: [
+    "#ffb000",
+    "#00ff41",
+    "#00cc33",
+    "#00ff41",
+    "#ffb000",
+    "#00ff41",
+    "#00cc33",
+    "#ffb000",
+    "#00ff41",
+    "#00cc33",
+  ],
+  rankAccents: [
+    { primary: "#ffb000", glow: "#ffb00060", bg: "#ffb00015" },
+    { primary: "#00ff41", glow: "#00ff4160", bg: "#00ff4115" },
+    { primary: "#00cc33", glow: "#00cc3360", bg: "#00cc3315" },
+    { primary: "#00ff41", glow: "#00ff4160", bg: "#00ff4115" },
+    { primary: "#ffb000", glow: "#ffb00060", bg: "#ffb00015" },
+    { primary: "#00ff41", glow: "#00ff4160", bg: "#00ff4115" },
+    { primary: "#00cc33", glow: "#00cc3360", bg: "#00cc3315" },
+    { primary: "#ffb000", glow: "#ffb00060", bg: "#ffb00015" },
+    { primary: "#00ff41", glow: "#00ff4160", bg: "#00ff4115" },
+    { primary: "#00cc33", glow: "#00cc3360", bg: "#00cc3315" },
+  ],
+  effects: {
+    particles: false,
+    scanLines: true,
+    glows: true,
+    neonBorders: false,
+    shockwaveRings: false,
+    screenShake: false,
+    textGradients: false,
+    glassMorphism: false,
+    typewriterCursor: true,
+  },
+  surfaces: {
+    cardBg: "rgba(0, 15, 0, 0.85)",
+    cardBorder: "#00ff4130",
+    cardBorderWidth: 1,
+    cardBorderRadius: 0,
+    cardShadow: "0 0 20px rgba(0, 255, 65, 0.1), inset 0 0 60px rgba(0, 255, 65, 0.03)",
+
+    overlayBg: "rgba(0, 0, 0, 0.85)",
+    overlayCardBg: "rgba(0, 12, 0, 0.95)",
+
+    browserChromeBg: "#0a120a",
+    browserAddressBarBg: "#050a05",
+    browserShadow: "0 0 40px rgba(0, 255, 65, 0.08)",
+
+    badgeInnerBg: "#050a05",
+
+    ctaInnerBg: "rgba(0, 255, 65, 0.12)",
+    ctaTextStyle: "solid",
+    ctaTextColor: "#00ff41",
+
+    subtitleBg: "rgba(0, 10, 0, 0.9)",
+    subtitleBorder: "1px solid #00ff4125",
+
+    tagBg: "rgba(0, 255, 65, 0.06)",
+    tagBorder: "1px solid #00ff4120",
+  },
+  typography: {
+    headingFamily: "'SF Mono', 'Cascadia Code', monospace",
+    bodyFamily: "'Noto Sans SC', sans-serif",
+    monoFamily: "'SF Mono', 'Cascadia Code', monospace",
+  },
+};

@@ -1,0 +1,88 @@
+import { ThemeConfig } from "./types";
+
+export const sakuraTheme: ThemeConfig = {
+  id: "sakura",
+  name: "Sakura",
+  colors: {
+    bg: "#FFF5F7",
+    bgLight: "#FFF0F3",
+    bgCard: "#FFFFFF",
+    border: "#F9A8C9",
+    borderWidth: 2,
+    text: "#4A1942",
+    textSecondary: "#9B6B8E",
+    blue: "#7C83DB",
+    green: "#59C9A5",
+    purple: "#B56AFF",
+    orange: "#FF8C6B",
+    red: "#E91E7B",
+    yellow: "#FFB347",
+    star: "#FF69B4",
+  },
+  rankColors: [
+    "#E91E7B",
+    "#7C83DB",
+    "#59C9A5",
+    "#B56AFF",
+    "#FF8C6B",
+    "#FF69B4",
+    "#7C83DB",
+    "#E91E7B",
+    "#59C9A5",
+    "#B56AFF",
+  ],
+  rankAccents: [
+    { primary: "#E91E7B", glow: "#E91E7B00", bg: "#E91E7B18" },
+    { primary: "#7C83DB", glow: "#7C83DB00", bg: "#7C83DB18" },
+    { primary: "#59C9A5", glow: "#59C9A500", bg: "#59C9A518" },
+    { primary: "#B56AFF", glow: "#B56AFF00", bg: "#B56AFF18" },
+    { primary: "#FF8C6B", glow: "#FF8C6B00", bg: "#FF8C6B18" },
+    { primary: "#FF69B4", glow: "#FF69B400", bg: "#FF69B418" },
+    { primary: "#7C83DB", glow: "#7C83DB00", bg: "#7C83DB18" },
+    { primary: "#E91E7B", glow: "#E91E7B00", bg: "#E91E7B18" },
+    { primary: "#59C9A5", glow: "#59C9A500", bg: "#59C9A518" },
+    { primary: "#B56AFF", glow: "#B56AFF00", bg: "#B56AFF18" },
+  ],
+  effects: {
+    particles: true,
+    scanLines: false,
+    glows: false,
+    neonBorders: false,
+    shockwaveRings: false,
+    screenShake: false,
+    textGradients: false,
+    glassMorphism: false,
+    typewriterCursor: true,
+  },
+  surfaces: {
+    cardBg: "#FFFFFF",
+    cardBorder: "#F9A8C9",
+    cardBorderWidth: 2,
+    cardBorderRadius: 18,
+    cardShadow: "0 4px 20px rgba(233, 30, 123, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04)",
+
+    overlayBg: "rgba(255, 245, 247, 0.88)",
+    overlayCardBg: "#FFFFFF",
+
+    browserChromeBg: "#FFF0F3",
+    browserAddressBarBg: "#FFFFFF",
+    browserShadow: "0 8px 30px rgba(233, 30, 123, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05)",
+
+    badgeInnerBg: "#FFF5F7",
+
+    ctaInnerBg: "#E91E7B",
+    ctaTextStyle: "solid",
+    ctaTextColor: "#FFFFFF",
+
+    subtitleBg: "#FFFFFF",
+    subtitleBorder: "2px solid #F9A8C9",
+
+    tagBg: "rgba(233, 30, 123, 0.06)",
+    tagBorder: "1px solid #F9A8C9",
+  },
+  typography: {
+    headingFamily: "'Inter', sans-serif",
+    bodyFamily: "'Noto Sans SC', sans-serif",
+    monoFamily: "'SF Mono', 'Cascadia Code', monospace",
+  },
+};

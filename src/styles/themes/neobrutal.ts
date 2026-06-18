@@ -1,0 +1,88 @@
+import { ThemeConfig } from "./types";
+
+export const neoBrutalTheme: ThemeConfig = {
+  id: "neobrutal",
+  name: "Neobrutualism",
+  colors: {
+    bg: "#FFFCF0",
+    bgLight: "#FFF8E1",
+    bgCard: "#FFFFFF",
+    border: "#222222",
+    borderWidth: 3,
+    text: "#1A1A1A",
+    textSecondary: "#555555",
+    blue: "#4361EE",
+    green: "#06D6A0",
+    purple: "#7B2FF7",
+    orange: "#FF6B35",
+    red: "#EF476F",
+    yellow: "#FFD166",
+    star: "#FFC107",
+  },
+  rankColors: [
+    "#FF6B35",
+    "#4361EE",
+    "#06D6A0",
+    "#7B2FF7",
+    "#EF476F",
+    "#FFD166",
+    "#4361EE",
+    "#FF6B35",
+    "#06D6A0",
+    "#7B2FF7",
+  ],
+  rankAccents: [
+    { primary: "#FF6B35", glow: "#FF6B3500", bg: "#FF6B3520" },
+    { primary: "#4361EE", glow: "#4361EE00", bg: "#4361EE20" },
+    { primary: "#06D6A0", glow: "#06D6A000", bg: "#06D6A020" },
+    { primary: "#7B2FF7", glow: "#7B2FF700", bg: "#7B2FF720" },
+    { primary: "#EF476F", glow: "#EF476F00", bg: "#EF476F20" },
+    { primary: "#FFD166", glow: "#FFD16600", bg: "#FFD16620" },
+    { primary: "#4361EE", glow: "#4361EE00", bg: "#4361EE20" },
+    { primary: "#FF6B35", glow: "#FF6B3500", bg: "#FF6B3520" },
+    { primary: "#06D6A0", glow: "#06D6A000", bg: "#06D6A020" },
+    { primary: "#7B2FF7", glow: "#7B2FF700", bg: "#7B2FF720" },
+  ],
+  effects: {
+    particles: false,
+    scanLines: false,
+    glows: false,
+    neonBorders: false,
+    shockwaveRings: false,
+    screenShake: false,
+    textGradients: false,
+    glassMorphism: false,
+    typewriterCursor: true,
+  },
+  surfaces: {
+    cardBg: "#FFFFFF",
+    cardBorder: "#222222",
+    cardBorderWidth: 3,
+    cardBorderRadius: 12,
+    cardShadow: "4px 4px 0px #222222",
+
+    overlayBg: "rgba(255, 252, 240, 0.85)",
+    overlayCardBg: "#FFFFFF",
+
+    browserChromeBg: "#F0F0F0",
+    browserAddressBarBg: "#FFFFFF",
+    browserShadow: "6px 6px 0px #222222",
+
+    badgeInnerBg: "#FFFCF0",
+
+    ctaInnerBg: "#FFD166",
+    ctaTextStyle: "solid",
+    ctaTextColor: "#1A1A1A",
+
+    subtitleBg: "#FFFFFF",
+    subtitleBorder: "3px solid #222222",
+
+    tagBg: "#E8F5E9",
+    tagBorder: "2px solid #222222",
+  },
+  typography: {
+    headingFamily: "'Inter', sans-serif",
+    bodyFamily: "'Noto Sans SC', sans-serif",
+    monoFamily: "'SF Mono', 'Cascadia Code', monospace",
+  },
+};
