@@ -11,3 +11,6 @@ public/
 
 # Personal docs
 theme/
+
+# Crash dumps
+*.stackdump
